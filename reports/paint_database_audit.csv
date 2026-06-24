@@ -1,0 +1,54 @@
+severity,brand,name,sku,hex,family,source,issues
+weak,Games Workshop,Ahriman Blue,,#00708a,teal,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Athonian Camoshade,,#8b8b66,yellow,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Baharroth Blue Edge (Edge),,#59c1ce,teal,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Barak-Nar Burgundy,,#451636,pink,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Blue Horror (Edge),,#a4bad2,blue,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Corvus Black,,#171314,black,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Deathworld Forest,,#5d6732,green,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Dechala Lilac (Edge),,#b69fcd,purple,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Dorn Yellow (Edge),,#fff685,yellow,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Flayed One Flesh (Edge),,#cdc586,yellow,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Fulgrim Pink (Edge),,#f5aecc,pink,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Gal Vorbak Red,,#4b213c,pink,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Gauss Blaster Green (Edge),,#84c2a9,green,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Kreig Khaki (Edge),,#bfbd82,yellow,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Lugganath Orange (Edge),,#f89e86,red,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Thousand Sons Blue,,#00506f,teal,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Games Workshop,Word Bearers Red,,#620104,red,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Pro Acryl,Pro Acryl Fluorescent Green,MPA-F04,#198621,green,product-image-derived,weak source: product-image-derived
+weak,Pro Acryl,Pro Acryl Fluorescent Orange,MPA-F02,#bb2512,red,product-image-derived,weak source: product-image-derived
+weak,Pro Acryl,Pro Acryl Fluorescent Pink,MPA-F06,#b91551,pink,product-image-derived,weak source: product-image-derived
+weak,Pro Acryl,Pro Acryl Fluorescent Purple,MPA-F05,#78115f,pink,product-image-derived,weak source: product-image-derived
+weak,Pro Acryl,Pro Acryl Fluorescent Red,MPA-F01,#ba1615,red,product-image-derived,weak source: product-image-derived
+weak,Pro Acryl,Pro Acryl Fluorescent Yellow,MPA-F03,#bca912,yellow,product-image-derived,weak source: product-image-derived
+weak,Two Thin Coats,Ancient Forest,,#5f463f,red,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Two Thin Coats,Battle Mud Wash,,#393121,brown,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Two Thin Coats,Cursed Blue,,#00708a,teal,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Two Thin Coats,Dust Bowl,,#655138,brown,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Two Thin Coats,Emerald Green,,#106b21,green,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Two Thin Coats,Ethereal Green,,#a5d610,green,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Two Thin Coats,Fanatic Orange,,#f46c2e,orange,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Two Thin Coats,Flesh Wash,,#ce8c42,orange,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Two Thin Coats,Hot Pink,,#ef9cb5,pink,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Two Thin Coats,Oblivion Black Wash,,#000000,black,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Two Thin Coats,Scorched Earth,,#2b2a24,yellow,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Two Thin Coats,Wyvern Green,,#005221,green,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Black Ink,,#000000,black,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Bronze Flesh,,#f7944a,orange,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Chaos Black / Black,,#000000,black,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Cobra Leather /Leather Brown,,#9c6b08,orange,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Fleshtone Shade Wash,,#ce8c42,orange,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Green Ink,,#108473,teal,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Gunmetal / Gunmetal Metal,,#393939,grey,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Heavy Blackgreen,,#384e49,teal,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Heavy Bluegrey,,#96a5a9,grey,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Heavy Goldbrown,,#9c8a53,yellow,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Heavy Siena,,#6d5044,brown,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Mithril Silver / Silver,,#b5b5bd,grey,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Scurf/Scurvey Green,,#026b67,teal,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Sick Blue,,#412a7a,purple,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Stormy Blue,,#27357e,blue,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Terracotta,,#793721,red,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Violet Ink,,#842994,purple,compatibility-table-hex,weak source: compatibility-table-hex
+weak,Vallejo Game Color,Yellow Olive,72.064,#063b2f,teal,spreadsheet-cell-swatch,bright/fluo name is very dark; value=0.23

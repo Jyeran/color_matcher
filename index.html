@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pigment Match</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Pigment Match</h1>
+          <p id="databaseStatus">Loading paint database...</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="nativeEyeDropper" class="icon-button" title="Pick a screen color" aria-label="Pick a screen color">⌖</button>
+          <details id="sampleMenu" class="sample-menu">
+            <summary>Sample</summary>
+            <div id="sampleMenuOptions" class="sample-menu-options"></div>
+          </details>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <section class="image-panel" aria-label="Image color picker">
+          <div class="panel-toolbar">
+            <label class="file-control">
+              <input id="fileInput" type="file" accept="image/*" />
+              Upload
+            </label>
+            <form id="urlForm" class="url-form">
+              <input id="imageUrl" type="url" placeholder="Image URL" autocomplete="off" />
+              <button type="submit">Load</button>
+            </form>
+          </div>
+          <div class="image-tools" aria-label="Image view controls">
+            <button id="zoomOut" class="icon-button" type="button" title="Zoom out" aria-label="Zoom out">-</button>
+            <span id="zoomLabel" class="zoom-label">Fit</span>
+            <button id="zoomIn" class="icon-button" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+            <button id="zoomReset" class="secondary-button" type="button">Fit</button>
+          </div>
+          <div id="dropZone" class="drop-zone">
+            <div id="imageViewport" class="image-viewport">
+              <div class="image-stage">
+                <canvas id="imageCanvas" width="960" height="720"></canvas>
+              </div>
+            </div>
+            <div id="emptyState" class="empty-state">
+              <strong>Drop an image here</strong>
+              <span>or enter a hex code to match directly</span>
+            </div>
+            <div id="loupe" class="loupe" hidden></div>
+          </div>
+        </section>
+
+        <aside class="control-rail" aria-label="Selected color">
+          <div class="rail-section paint-picker-section">
+            <span class="label">Stored Paint</span>
+            <div id="paintPicker" class="paint-picker">
+              <input
+                id="paintSearch"
+                class="paint-search"
+                type="search"
+                placeholder="Search paints"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <div id="paintPickerList" class="paint-picker-list" hidden></div>
+            </div>
+          </div>
+          <div class="rail-section">
+            <span class="label">Selected</span>
+            <div id="selectedSwatch" class="selected-swatch"></div>
+            <input id="hexInput" class="hex-input" value="#2d6f91" maxlength="7" spellcheck="false" />
+            <p id="selectedMeta">green · OKLab</p>
+          </div>
+          <div class="rail-section">
+            <span class="label">Matching</span>
+            <details id="brandFilter" class="filter-menu">
+              <summary>
+                <span>Paint ranges</span>
+                <span id="brandFilterSummary">5 selected</span>
+              </summary>
+              <div id="brandFilterOptions" class="filter-options"></div>
+            </details>
+            <label class="toggle-row">
+              <input id="sameFamily" type="checkbox" />
+              Prefer same family
+            </label>
+            <label class="toggle-row">
+              <input id="hideEffects" type="checkbox" />
+              Hide washes/effects
+            </label>
+            <label class="toggle-row">
+              <input id="hideMetallics" type="checkbox" />
+              Hide metallics
+            </label>
+            <label class="toggle-row">
+              <input id="showSource" type="checkbox" checked />
+              Show source
+            </label>
+          </div>
+          <div class="rail-section compact">
+            <span class="label">Algorithm</span>
+            <p>Colors are compared in OKLab space with a small hue-family helper for browsing.</p>
+          </div>
+        </aside>
+
+        <section class="results-panel" aria-label="Closest paint matches">
+          <div class="results-header">
+            <h2 id="resultsTitle">Closest Matches</h2>
+            <span id="resultSummary"></span>
+          </div>
+          <div class="view-tabs" role="tablist" aria-label="Result view">
+            <button id="matchesTab" class="view-tab is-active" type="button" role="tab" aria-selected="true">Matches</button>
+            <button id="blendLabTab" class="view-tab" type="button" role="tab" aria-selected="false">Blend Lab</button>
+          </div>
+          <div id="results" class="results-list"></div>
+          <div id="blendLab" class="blend-lab" hidden></div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
