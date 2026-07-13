@@ -579,17 +579,89 @@ function blendPaintLabel(paint) {
   return `${paint.brand} · ${paint.name} (${paint.hex})`;
 }
 
-function blendPaintOptionsMarkup() {
-  return selectablePaints()
-    .map((paint) => `<option value="${blendPaintLabel(paint)}"></option>`)
-    .join("");
-}
-
-function paintFromBlendSearch(value) {
+function exactPaintFromBlendSearch(value) {
   const query = value.trim().toLowerCase();
   if (!query) return null;
-  return selectablePaints().find((paint) => blendPaintLabel(paint).toLowerCase() === query)
-    || selectablePaints().find((paint) => searchablePaintText(paint).includes(query));
+  return selectablePaints().find((paint) => blendPaintLabel(paint).toLowerCase() === query) || null;
+}
+
+function blendPaintSearchResults(query) {
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const source = terms.length
+    ? selectablePaints().filter((paint) => terms.every((term) => searchablePaintText(paint).includes(term)))
+    : selectablePaints();
+  return source.slice(0, 60);
+}
+
+function closeBlendPaintPicker(input, restoreSelection = false) {
+  const picker = input?.closest(".blend-paint-picker");
+  const list = picker?.querySelector(".blend-paint-options");
+  if (!input || !list) return;
+  if (restoreSelection) {
+    const row = input.closest(".blend-row");
+    const paint = row ? findSelectablePaintById(blendRows[Number(row.dataset.index)]?.paintId) : null;
+    if (paint) input.value = blendPaintLabel(paint);
+  }
+  input.setAttribute("aria-expanded", "false");
+  input.dataset.activeIndex = "-1";
+  list.hidden = true;
+}
+
+function positionBlendPaintPicker(input, list) {
+  const rect = input.getBoundingClientRect();
+  const margin = 12;
+  const width = Math.min(Math.max(rect.width, 420), window.innerWidth - margin * 2);
+  const left = Math.min(Math.max(rect.left, margin), window.innerWidth - width - margin);
+  const spaceBelow = window.innerHeight - rect.bottom - margin;
+  const openAbove = spaceBelow < 180 && rect.top > spaceBelow;
+  const maxHeight = Math.min(320, Math.max(140, openAbove ? rect.top - margin - 6 : spaceBelow - 6));
+  const top = openAbove ? Math.max(margin, rect.top - maxHeight - 6) : rect.bottom + 6;
+  Object.assign(list.style, {
+    left: `${left}px`,
+    top: `${top}px`,
+    width: `${width}px`,
+    maxHeight: `${maxHeight}px`,
+  });
+}
+
+function renderBlendPaintPicker(input, showAll = false) {
+  const picker = input.closest(".blend-paint-picker");
+  const list = picker?.querySelector(".blend-paint-options");
+  if (!list) return;
+  const results = blendPaintSearchResults(showAll ? "" : input.value);
+  const requestedIndex = Number(input.dataset.activeIndex ?? -1);
+  const activeIndex = results.length ? Math.min(Math.max(requestedIndex, 0), results.length - 1) : -1;
+  input.dataset.activeIndex = String(activeIndex);
+
+  list.innerHTML = results.length
+    ? results.map((paint, index) => `
+        <button
+          class="blend-paint-option${index === activeIndex ? " is-active" : ""}"
+          type="button"
+          role="option"
+          aria-selected="${index === activeIndex}"
+          data-index="${index}"
+          data-paint-id="${paint.id}"
+        >
+          <span class="blend-paint-option-swatch" style="background:${paint.hex}"></span>
+          <span class="blend-paint-option-copy">
+            <span class="blend-paint-option-name">${paint.name}</span>
+            <span class="blend-paint-option-meta">${paint.brand} · ${paint.hex}</span>
+          </span>
+        </button>
+      `).join("")
+    : `<div class="blend-paint-empty">No paints match “${input.value}”</div>`;
+  positionBlendPaintPicker(input, list);
+  input.setAttribute("aria-expanded", "true");
+  list.hidden = false;
+}
+
+function chooseBlendPaint(input, paintId) {
+  const row = input.closest(".blend-row");
+  const paint = findSelectablePaintById(paintId);
+  if (!row || !paint) return;
+  blendRows[Number(row.dataset.index)].paintId = paint.id;
+  render();
 }
 
 function blendFilterMarkup() {
@@ -766,18 +838,21 @@ function renderBlendLab() {
           return `
             <div class="blend-row" data-index="${index}">
               <span class="blend-row-swatch" style="background:${paint.hex}"></span>
-              <input
-                class="blend-paint-search"
-                type="search"
-                list="blendPaintOptions-${index}"
-                value="${blendPaintLabel(paint)}"
-                aria-label="Blend paint ${index + 1}"
-                autocomplete="off"
-                spellcheck="false"
-              />
-              <datalist id="blendPaintOptions-${index}">
-                ${blendPaintOptionsMarkup()}
-              </datalist>
+              <div class="blend-paint-picker">
+                <input
+                  class="blend-paint-search"
+                  type="search"
+                  value="${blendPaintLabel(paint)}"
+                  role="combobox"
+                  aria-label="Blend paint ${index + 1}"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="blendPaintOptions-${index}"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <div id="blendPaintOptions-${index}" class="blend-paint-options" role="listbox" hidden></div>
+              </div>
               <input class="blend-ratio-range" type="range" min="0" max="100" step="1" value="${row.ratio}" aria-label="Blend ratio ${index + 1}" />
               <input class="blend-ratio-input" type="number" min="0" max="100" step="1" value="${row.ratio}" aria-label="Blend percent ${index + 1}" />
               <div class="blend-locks">
@@ -1107,11 +1182,8 @@ els.results.addEventListener("click", (event) => {
 
 els.blendLab.addEventListener("input", (event) => {
   if (event.target.matches(".blend-paint-search")) {
-    const row = event.target.closest(".blend-row");
-    const paint = paintFromBlendSearch(event.target.value);
-    if (!row || !paint || paint.id === blendRows[Number(row.dataset.index)].paintId) return;
-    blendRows[Number(row.dataset.index)].paintId = paint.id;
-    render();
+    event.target.dataset.activeIndex = "0";
+    renderBlendPaintPicker(event.target);
     return;
   }
 
@@ -1177,24 +1249,69 @@ els.blendLab.addEventListener("change", (event) => {
     return;
   }
 
-  const row = event.target.closest(".blend-row");
-  if (!row || !event.target.matches(".blend-paint-search")) return;
-  const paint = paintFromBlendSearch(event.target.value);
-  if (paint) blendRows[Number(row.dataset.index)].paintId = paint.id;
-  render();
 });
 
 els.blendLab.addEventListener("keydown", (event) => {
-  if (!event.target.matches(".blend-paint-search") || event.key !== "Enter") return;
+  if (!event.target.matches(".blend-paint-search")) return;
+  const input = event.target;
+  const list = input.closest(".blend-paint-picker")?.querySelector(".blend-paint-options");
+  const options = list ? [...list.querySelectorAll(".blend-paint-option")] : [];
+
+  if (["ArrowDown", "ArrowUp"].includes(event.key)) {
+    event.preventDefault();
+    if (!list || list.hidden) renderBlendPaintPicker(input, true);
+    const nextOptions = [...input.closest(".blend-paint-picker").querySelectorAll(".blend-paint-option")];
+    if (!nextOptions.length) return;
+    const current = Number(input.dataset.activeIndex ?? -1);
+    const delta = event.key === "ArrowDown" ? 1 : -1;
+    const next = (current + delta + nextOptions.length) % nextOptions.length;
+    input.dataset.activeIndex = String(next);
+    nextOptions.forEach((option, index) => {
+      option.classList.toggle("is-active", index === next);
+      option.setAttribute("aria-selected", String(index === next));
+    });
+    nextOptions[next].scrollIntoView({ block: "nearest" });
+    return;
+  }
+
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeBlendPaintPicker(input, true);
+    return;
+  }
+
+  if (event.key !== "Enter") return;
   event.preventDefault();
-  const row = event.target.closest(".blend-row");
-  const paint = paintFromBlendSearch(event.target.value);
-  if (!row || !paint) return;
-  blendRows[Number(row.dataset.index)].paintId = paint.id;
-  render();
+  const active = options[Number(input.dataset.activeIndex ?? -1)];
+  const exactPaint = exactPaintFromBlendSearch(input.value);
+  if (active) chooseBlendPaint(input, active.dataset.paintId);
+  else if (exactPaint) chooseBlendPaint(input, exactPaint.id);
+});
+
+els.blendLab.addEventListener("focusin", (event) => {
+  if (!event.target.matches(".blend-paint-search")) return;
+  event.target.select();
+  event.target.dataset.activeIndex = "0";
+  renderBlendPaintPicker(event.target, true);
+});
+
+els.blendLab.addEventListener("focusout", (event) => {
+  if (!event.target.matches(".blend-paint-search")) return;
+  const input = event.target;
+  window.setTimeout(() => {
+    if (!input.isConnected || input.closest(".blend-paint-picker")?.contains(document.activeElement)) return;
+    closeBlendPaintPicker(input, true);
+  }, 0);
 });
 
 els.blendLab.addEventListener("click", (event) => {
+  const paintOption = event.target.closest(".blend-paint-option");
+  if (paintOption) {
+    const input = paintOption.closest(".blend-paint-picker")?.querySelector(".blend-paint-search");
+    if (input) chooseBlendPaint(input, paintOption.dataset.paintId);
+    return;
+  }
+
   const nearestSummary = event.target.closest(".nearest-filter-menu summary");
   if (nearestSummary) {
     const menu = nearestSummary.closest(".nearest-filter-menu");
