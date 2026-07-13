@@ -93,6 +93,7 @@ let nearestFilterOpen = false;
 let paintPickerOpen = false;
 let paintPickerActiveIndex = -1;
 let paintPickerResults = [];
+let suppressBlendLabClickUntil = 0;
 
 const MIN_ZOOM = 0.25;
 const MAX_ZOOM = 8;
@@ -662,6 +663,18 @@ function chooseBlendPaint(input, paintId) {
   if (!row || !paint) return;
   blendRows[Number(row.dataset.index)].paintId = paint.id;
   render();
+}
+
+function chooseBlendPaintOption(paintOption) {
+  const input = paintOption.closest(".blend-paint-picker")?.querySelector(".blend-paint-search");
+  if (input) chooseBlendPaint(input, paintOption.dataset.paintId);
+}
+
+function closeOtherBlendPaintPickers(target) {
+  els.blendLab.querySelectorAll('.blend-paint-search[aria-expanded="true"]').forEach((input) => {
+    const picker = input.closest(".blend-paint-picker");
+    if (!picker?.contains(target)) closeBlendPaintPicker(input, true);
+  });
 }
 
 function blendFilterMarkup() {
@@ -1295,24 +1308,30 @@ els.blendLab.addEventListener("focusin", (event) => {
   renderBlendPaintPicker(event.target, true);
 });
 
-els.blendLab.addEventListener("mousedown", (event) => {
+function handleBlendPaintOptionPress(event) {
   const paintOption = event.target.closest(".blend-paint-option");
   if (!paintOption) return;
   event.preventDefault();
-  const input = paintOption.closest(".blend-paint-picker")?.querySelector(".blend-paint-search");
-  if (input) chooseBlendPaint(input, paintOption.dataset.paintId);
-});
+  suppressBlendLabClickUntil = Date.now() + 500;
+  chooseBlendPaintOption(paintOption);
+}
 
-els.blendLab.addEventListener("focusout", (event) => {
-  if (!event.target.matches(".blend-paint-search")) return;
-  const input = event.target;
-  window.setTimeout(() => {
-    if (!input.isConnected || input.closest(".blend-paint-picker")?.contains(document.activeElement)) return;
-    closeBlendPaintPicker(input, true);
-  }, 0);
-});
+els.blendLab.addEventListener("mousedown", handleBlendPaintOptionPress);
+els.blendLab.addEventListener("touchstart", handleBlendPaintOptionPress, { passive: false });
 
 els.blendLab.addEventListener("click", (event) => {
+  if (Date.now() < suppressBlendLabClickUntil) {
+    suppressBlendLabClickUntil = 0;
+    event.preventDefault();
+    return;
+  }
+
+  const paintOption = event.target.closest(".blend-paint-option");
+  if (paintOption) {
+    chooseBlendPaintOption(paintOption);
+    return;
+  }
+
   const nearestSummary = event.target.closest(".nearest-filter-menu summary");
   if (nearestSummary) {
     const menu = nearestSummary.closest(".nearest-filter-menu");
@@ -1424,6 +1443,11 @@ els.paintPickerList.addEventListener("mousedown", (event) => {
 
 document.addEventListener("mousedown", (event) => {
   if (!els.paintPicker.contains(event.target)) closePaintPicker();
+  closeOtherBlendPaintPickers(event.target);
+});
+
+document.addEventListener("focusin", (event) => {
+  closeOtherBlendPaintPickers(event.target);
 });
 
 els.brandFilterOptions.addEventListener("change", (event) => {
