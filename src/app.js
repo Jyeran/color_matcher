@@ -1295,6 +1295,14 @@ els.blendLab.addEventListener("focusin", (event) => {
   renderBlendPaintPicker(event.target, true);
 });
 
+els.blendLab.addEventListener("mousedown", (event) => {
+  const paintOption = event.target.closest(".blend-paint-option");
+  if (!paintOption) return;
+  event.preventDefault();
+  const input = paintOption.closest(".blend-paint-picker")?.querySelector(".blend-paint-search");
+  if (input) chooseBlendPaint(input, paintOption.dataset.paintId);
+});
+
 els.blendLab.addEventListener("focusout", (event) => {
   if (!event.target.matches(".blend-paint-search")) return;
   const input = event.target;
@@ -1305,13 +1313,6 @@ els.blendLab.addEventListener("focusout", (event) => {
 });
 
 els.blendLab.addEventListener("click", (event) => {
-  const paintOption = event.target.closest(".blend-paint-option");
-  if (paintOption) {
-    const input = paintOption.closest(".blend-paint-picker")?.querySelector(".blend-paint-search");
-    if (input) chooseBlendPaint(input, paintOption.dataset.paintId);
-    return;
-  }
-
   const nearestSummary = event.target.closest(".nearest-filter-menu summary");
   if (nearestSummary) {
     const menu = nearestSummary.closest(".nearest-filter-menu");
